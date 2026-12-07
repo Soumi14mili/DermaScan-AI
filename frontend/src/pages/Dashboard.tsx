@@ -116,7 +116,7 @@ export default function Dashboard() {
                   <h2 className="mt-1 font-serif text-3xl">Recommended starting products</h2>
                 </div>
                 <Button variant="ghost" size="sm" onClick={() => navigate('/recommendations')} icon={<ArrowRight className="size-3.5" />}>
-                  See all
+                  Indian brands & remedies
                 </Button>
               </div>
               <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
