@@ -1,0 +1,29 @@
+# Environments & secrets
+.env
+backend/.env
+frontend/.env
+
+# Python / ML
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+ml/checkpoints/*.pt
+!ml/checkpoints/dermascan_classifier.pt
+ml/datasets/*/
+ml/datasets/*.zip
+ml/datasets/*.csv
+
+# Database
+*.db
+*.sqlite*
+
+# Node / Vite / TypeScript caches
+frontend/node_modules/
+frontend/dist/
+*.tsbuildinfo
+
+# Logs & OS
+*.log
+.DS_Store
+Thumbs.db
