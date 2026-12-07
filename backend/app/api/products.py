@@ -33,6 +33,7 @@ def _parse_size_amount(size_str: str) -> float:
 @router.get("/api/products")
 def list_products(
     category: Optional[str] = Query(default=None),
+    origin: Optional[str] = Query(default=None),
     search: Optional[str] = Query(default=None),
     fragrance_free: Optional[bool] = Query(default=None),
     vegan: Optional[bool] = Query(default=None),
@@ -44,6 +45,9 @@ def list_products(
 
     if category and category != "all":
         items = [p for p in items if p["category"] == category]
+    if origin and origin != "all":
+        orig = origin.strip().lower()
+        items = [p for p in items if p.get("origin") == orig]
     if fragrance_free is True:
         items = [p for p in items if p["fragranceFree"]]
     if vegan is True:
