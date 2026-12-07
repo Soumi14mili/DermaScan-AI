@@ -1,0 +1,49 @@
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: dermascan
+      POSTGRES_PASSWORD: dermascan_dev_password
+      POSTGRES_DB: dermascan
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U dermascan -d dermascan"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql+psycopg://dermascan:dermascan_dev_password@db:5432/dermascan
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:-change-me-in-production-32-character-secret}
+      CORS_ORIGINS: http://localhost:5173,http://localhost:3000
+      MODEL_CHECKPOINT_PATH: /app/ml/checkpoints/dermascan_classifier.pt
+      LLM_API_KEY: ${LLM_API_KEY:-}
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./ml/checkpoints:/app/ml/checkpoints:ro
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "5173:80"
+
+volumes:
+  postgres_data:
