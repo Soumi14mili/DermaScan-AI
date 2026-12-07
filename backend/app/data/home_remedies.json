@@ -1,0 +1,110 @@
+[
+  {
+    "id": "rem_green_tea_compress",
+    "title": "Cooled Green Tea Bag / Cotton Compress",
+    "targets": ["acne", "redness", "pores", "darkCircles"],
+    "ingredients": ["Brewed green tea (chilled)", "Clean cotton pad"],
+    "allergenTags": ["green tea", "caffeine", "tea"],
+    "sensitivitySafe": "high",
+    "preparation": "Steep 1-2 plain unflavored green tea bags in hot water for 3 minutes, then chill in the refrigerator for 15 minutes until cool.",
+    "application": "Press the cooled tea bags or soaked cotton pads gently over red areas, T-zone, or closed under-eyes for 8-10 minutes. Pat dry.",
+    "frequency": "3-4 times per week",
+    "avoidWarning": "Avoid scented or citrus-flavored teas; never press hot tea bags onto the eye area."
+  },
+  {
+    "id": "rem_colloidal_oat_mask",
+    "title": "Colloidal Oatmeal Calming Mask",
+    "targets": ["redness", "dryness", "texture"],
+    "ingredients": ["Finely powdered plain rolled oats (2 tbsp)", "Cool filtered water or rose water"],
+    "allergenTags": ["oat", "oats", "oatmeal", "gluten", "rose"],
+    "sensitivitySafe": "high",
+    "preparation": "Grind plain unflavored oats into an ultra-fine powder and mix with enough cool water to form a smooth soft paste.",
+    "application": "Spread gently over clean damp skin without rubbing, leave for 10 minutes, then rinse gently with cool water.",
+    "frequency": "2-3 times per week",
+    "avoidWarning": "Do not scrub roughly; use plain instant/rolled oats with zero added sugar or spices."
+  },
+  {
+    "id": "rem_cucumber_eye_compress",
+    "title": "Chilled Cucumber Cold Compress",
+    "targets": ["darkCircles", "redness"],
+    "ingredients": ["Fresh chilled cucumber slices"],
+    "allergenTags": ["cucumber"],
+    "sensitivitySafe": "high",
+    "preparation": "Wash thoroughly, slice two thin rounds of cold cucumber, and chill for 10 minutes.",
+    "application": "Rest gently over closed eyes and surrounding under-eye area for 10 minutes to cool surface puffiness and calm visible shadowing.",
+    "frequency": "Daily or as needed",
+    "avoidWarning": "Always wash peel cleanly before slicing to avoid residue irritation."
+  },
+  {
+    "id": "rem_rice_water_toner",
+    "title": "Strained Rice Water Cool Rinse",
+    "targets": ["pigmentation", "pores", "texture"],
+    "ingredients": ["Plain white rice (2 tbsp)", "Filtered water"],
+    "allergenTags": ["rice"],
+    "sensitivitySafe": "high",
+    "preparation": "Rinse rice once to remove dust, soak in 1/2 cup clean filtered water for 30 minutes, strain the cloudy water, and chill.",
+    "application": "Dab lightly over clean skin with a cotton pad, leave for 5-10 minutes, then rinse or follow with moisturizer.",
+    "frequency": "2-3 times per week",
+    "avoidWarning": "Discard refrigerated rice water after 24-48 hours; avoid leaving unfermented batches at warm room temperature."
+  },
+  {
+    "id": "rem_aloe_glycerin_soothe",
+    "title": "Pure Aloe Vera Soothing Gel Layer",
+    "targets": ["dryness", "redness", "acne"],
+    "ingredients": ["Clear inner aloe leaf gel (washed cleanly) or pure fragrance-free aloe gel"],
+    "allergenTags": ["aloe", "aloe vera"],
+    "sensitivitySafe": "high",
+    "preparation": "If using fresh leaf, cut and soak cut edge upright in water for 10 minutes to drain yellow latex sap (aloin), then scoop clear inner gel only.",
+    "application": "Apply a thin layer over clean damp skin for 15 minutes as a hydrating soothing mask or leave on under moisturizer if patch-tested.",
+    "frequency": "3-5 times per week",
+    "avoidWarning": "Never apply the yellow latex layer near the aloe rind — it can sting and irritate skin."
+  },
+  {
+    "id": "rem_honey_kasturi_turmeric",
+    "title": "Raw Honey & Kasturi Turmeric (Manjal) Spot Pack",
+    "targets": ["acne", "pigmentation"],
+    "ingredients": ["Raw honey (1 tsp)", "Pinch of wild cosmetic turmeric (Kasturi Manjal)"],
+    "allergenTags": ["honey", "bee", "turmeric", "curcumin"],
+    "sensitivitySafe": "moderate",
+    "preparation": "Blend 1 teaspoon raw honey with a tiny pinch of wild cosmetic turmeric (which does not heavily stain).",
+    "application": "Dab thinly on visible blemish-prone or pigmented spots for 10 minutes, then rinse completely with lukewarm water.",
+    "frequency": "1-2 times per week",
+    "avoidWarning": "Never mix with lemon juice or baking soda; stop immediately if warming or tingling occurs."
+  },
+  {
+    "id": "rem_multani_mitti_rose",
+    "title": "Multani Mitti (Fuller's Earth) & Rose Water Short Mask",
+    "targets": ["pores", "acne"],
+    "ingredients": ["Multani Mitti clay (1 tbsp)", "Pure steam-distilled rose water (2 tbsp)"],
+    "allergenTags": ["clay", "rose", "rosewater", "fragrance"],
+    "sensitivitySafe": "moderate",
+    "preparation": "Mix smooth Multani Mitti powder with pure rose water (or plain water for sensitive skin) into a spreadable cream.",
+    "application": "Apply thinly to oily T-zone or pore areas and rinse off after 7-8 minutes BEFORE it dries and cracks tight.",
+    "frequency": "Once weekly",
+    "avoidWarning": "Do not let clay crack dry on skin, which strips barrier moisture; follow immediately with moisturizer."
+  },
+  {
+    "id": "rem_licorice_rose_brighten",
+    "title": "Mulethi (Licorice Root) & Honey Gentle Mask",
+    "targets": ["pigmentation", "darkCircles"],
+    "ingredients": ["Fine Mulethi (licorice) powder (1 tsp)", "Raw honey or rose water"],
+    "allergenTags": ["mulethi", "licorice", "honey", "rose"],
+    "sensitivitySafe": "moderate",
+    "preparation": "Stir fine licorice root powder with enough rose water or honey to make a smooth, lump-free paste.",
+    "application": "Apply gently onto areas with uneven pigmentation for 10 minutes, then rinse cleanly without scrubbing.",
+    "frequency": "1-2 times per week",
+    "avoidWarning": "Keep out of direct eye margins; always follow with broad-spectrum sunscreen each morning."
+  },
+  {
+    "id": "rem_besan_curd_smooth",
+    "title": "Besan (Gram Flour) & Plain Curd Smoothing Pack",
+    "targets": ["texture", "dryness", "pigmentation"],
+    "ingredients": ["Fine besan / gram flour (1 tbsp)", "Fresh plain curd / yogurt (1-2 tbsp)"],
+    "allergenTags": ["besan", "chickpea", "gram flour", "milk", "dairy", "curd", "yogurt"],
+    "sensitivitySafe": "moderate",
+    "preparation": "Whisk smooth besan with unsweetened plain curd (mild natural lactic acid) into a creamy consistency.",
+    "application": "Smooth over clean damp skin for 8-10 minutes, then melt off gently with lukewarm water rather than scrubbing.",
+    "frequency": "Once weekly",
+    "avoidWarning": "Skip if sensitive to dairy/lactic acid or chickpeas; avoid scrubbing dry flakes mechanically."
+  }
+]
