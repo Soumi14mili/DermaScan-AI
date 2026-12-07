@@ -46,11 +46,11 @@ Interactive Swagger/OpenAPI docs are available automatically when running FastAP
 
 | Method | Path | Auth | Description |
 | :--- | :--- | :--- | :--- |
-| `GET` | `/api/products` | Public | Lists active verified products with optional `category`, `search`, `fragrance_free`, and `vegan` filters. |
+| `GET` | `/api/products` | Public | Lists active verified products with optional `category`, `origin` (`india` or `global`), `search`, `fragrance_free`, and `vegan` filters. |
 | `GET` | `/api/products/{product_id}` | Public | Product details + matched ingredient profiles. |
 | `POST` | `/api/products/compare` | Optional | Side-by-side comparison (`productIds`: 1–4 items) with allergen/goal personalization when signed in. |
 | `GET` | `/api/ingredients` | Public | Returns full skincare active reference catalogue (`ingredients.json`). |
-| `POST` | `/api/recommendations/generate` | Bearer | Runs transparent rule-based scoring (`scanId` optional), allergen/sensitivity exclusion, budget filter, and ingredient fallbacks. |
+| `POST` | `/api/recommendations/generate` | Bearer | Runs rule-based scoring (`scan_id` optional) across curated global & Indian products, excludes allergens, returns ingredient fallbacks, and appends allergen-filtered gentle `homeRemedies` + `remedyDisclaimer`. |
 | `GET` | `/api/recommendations/{scan_id}` | Bearer | Fetches persisted recommendation bundle for a scan. |
 | `POST` | `/api/routines/generate` | Bearer | Builds structured AM, PM, and weekly routines separating conflicting actives (retinoids, acids, benzoyl peroxide, pure Vitamin C). |
 | `GET` | `/api/routines` | Bearer | Returns latest saved routine plus completed step keys (`date_key`). |
