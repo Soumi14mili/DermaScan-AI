@@ -2,11 +2,14 @@ from pathlib import Path
 
 from fastapi.testclient import TestClient
 
-from app.core.config import settings
+from app.core.config import Settings, settings
 from app.main import app
 
 
 def test_health_and_model_status(monkeypatch, tmp_path: Path):
+    cfg = Settings(CORS_ORIGINS="https://example.vercel.app/, http://localhost:5173/ ")
+    assert cfg.cors_origins_list == ["https://example.vercel.app", "http://localhost:5173"]
+
     with TestClient(app) as client:
         # 1. Verify honest not_configured reporting when checkpoint is absent
         monkeypatch.setattr(settings, "MODEL_CHECKPOINT_PATH", str(tmp_path / "missing_checkpoint.pt"))

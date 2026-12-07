@@ -54,4 +54,19 @@ def test_compare_progress_and_assistant_guardrails():
         assert ing.status_code == 200
         assert "vitamin b3" in ing.json()["answer"].lower()
 
+        rem = client.post(
+            "/api/assistant/ask",
+            headers=headers,
+            json={"question": "What gentle home remedies can calm redness?"},
+        )
+        assert rem.status_code == 200
+        assert "patch-test" in rem.json()["answer"].lower()
+
+        # Origin API filter
+        ind = client.get("/api/products?origin=india")
+        assert ind.status_code == 200
+        ind_items = ind.json()["products"]
+        assert len(ind_items) >= 10
+        assert all(p["origin"] == "india" for p in ind_items)
+
         client.delete("/api/auth/me", headers=headers)
