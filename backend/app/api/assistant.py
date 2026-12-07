@@ -57,6 +57,14 @@ def _local_educational_answer(question: str) -> str:
             )
         return " ".join(parts)
 
+    if "remed" in q or "natural" in q or "kitchen" in q or "diy" in q or "home care" in q:
+        return (
+            "Gentle household soothing options depend on your skin concerns and allergies: cooled unflavored green tea compresses "
+            "and colloidal oatmeal pastes help calm visible redness; chilled cucumber slices cool under-eye appearance; strained rice water "
+            "or clear inner aloe gel can comfort uneven tone and dryness. Always patch-test for 24 hours on your inner forearm first, "
+            "and avoid raw lemon juice, baking soda, or undiluted apple cider vinegar which can irritate the skin barrier."
+        )
+
     if "sunscreen" in q or "spf" in q:
         return (
             "Broad-spectrum SPF 30 or higher protects against both UVA (pigment/photo-aging) and UVB rays. "
