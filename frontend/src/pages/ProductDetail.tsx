@@ -60,6 +60,7 @@ export default function ProductDetail() {
               {product.vegan ? <Check className="size-3" /> : <X className="size-3" />} Vegan
             </Badge>
             <Badge tone="neutral">{product.texture}</Badge>
+            {product.origin === 'india' && <Badge tone="amber">Indian formulation</Badge>}
           </div>
         </Card>
 
@@ -70,7 +71,10 @@ export default function ProductDetail() {
             </Eyebrow>
             <div className="mt-2 flex flex-wrap items-baseline justify-between gap-4">
               <h1 className="font-serif text-4xl leading-tight">{product.name}</h1>
-              <span className="font-serif text-4xl">${product.price.toFixed(2)}</span>
+              <div className="text-right">
+                <span className="font-serif text-4xl">${product.price.toFixed(2)}</span>
+                {product.priceInr && <div className="font-mono text-xs text-muted">MRP ₹{product.priceInr}</div>}
+              </div>
             </div>
             <p className="mt-4 text-[15px] leading-relaxed text-ink-2">{product.description}</p>
 
