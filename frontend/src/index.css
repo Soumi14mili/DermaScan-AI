@@ -1,0 +1,70 @@
+@import url('https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap');
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Geist', ui-sans-serif, system-ui, sans-serif;
+  --font-serif: 'Instrument Serif', ui-serif, Georgia, serif;
+  --font-mono: 'Geist Mono', ui-monospace, monospace;
+
+  --color-bone: #f3eee6;
+  --color-bone-2: #ebe4d8;
+  --color-paper: #fbf9f5;
+  --color-ink: #15130f;
+  --color-ink-2: #3b3730;
+  --color-muted: #7a7368;
+  --color-line: #ddd5c7;
+  --color-clay: #d9572b;
+  --color-clay-soft: #f6dccf;
+  --color-sage: #2e5a4c;
+  --color-sage-soft: #d7e4dc;
+  --color-amber: #c98a1b;
+  --color-amber-soft: #f4e6c6;
+
+  --animate-scan: scan 3.2s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+  --animate-marquee: marquee 38s linear infinite;
+  --animate-pulse-dot: pulse-dot 2s ease-out infinite;
+  --animate-spin-slow: spin 18s linear infinite;
+
+  @keyframes scan {
+    0% { transform: translateY(-10%); opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    100% { transform: translateY(1000%); opacity: 0; }
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  @keyframes pulse-dot {
+    0% { box-shadow: 0 0 0 0 rgb(217 87 43 / 0.55); }
+    100% { box-shadow: 0 0 0 10px rgb(217 87 43 / 0); }
+  }
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  body {
+    @apply bg-bone text-ink font-sans;
+  }
+  ::selection {
+    background: var(--color-clay);
+    color: white;
+  }
+}
+
+@layer utilities {
+  .grain {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+  }
+  .grid-lines {
+    background-image:
+      linear-gradient(to right, rgb(21 19 15 / 0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(21 19 15 / 0.06) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+  .scrollbar-thin::-webkit-scrollbar { width: 6px; height: 6px; }
+  .scrollbar-thin::-webkit-scrollbar-thumb { background: var(--color-line); border-radius: 99px; }
+}
