@@ -86,20 +86,21 @@ Visit `http://localhost:5173`. Vite proxies `/api` to `http://127.0.0.1:8000` by
 
 ---
 
-## Machine Learning Training & Checkpoint Loading
+## Machine Learning Training & Included Checkpoint
 
-See [`ml/README.md`](ml/README.md) for dataset requirements, public dataset licensing notes, CSV manifest specification, and training commands:
+See [`ml/README.md`](ml/README.md) for dataset requirements, **CC BY 4.0** attribution (`Skin-Problem-Detection-Multiple-Clean` v2, `4,717` images / `3,739` deduplicated subjects), held-out test metrics (`Macro ROC-AUC = 0.9537`, `Macro F1 = 0.6409`, `Mean ECE = 0.0476`), and training commands:
 
 ```bash
+python -m ml.datasets.prepare_dataset --zip-path ml/datasets/skin_dataset.zip
 python -m ml.training.train \
   --manifest ml/datasets/manifest.csv \
   --root-dir ml/datasets \
-  --backbone efficientnet_b0 \
-  --epochs 25 \
+  --backbone mobilenet_v3_large \
+  --epochs 5 \
   --output ml/checkpoints/dermascan_classifier.pt
 ```
 
-Then configure `MODEL_CHECKPOINT_PATH=../ml/checkpoints/dermascan_classifier.pt` in `backend/.env` and restart the API. Verify readiness at `GET /api/model/status`.
+The trained `MobileNetV3-Large` checkpoint (`ml/checkpoints/dermascan_classifier.pt`) is loaded automatically via `MODEL_CHECKPOINT_PATH`. Also includes **verified Indian formulations** (`Minimalist`, `Re'equil`, `The Derma Co`, `Plum Goodness`, `Dot & Key`) and allergen-filtered **gentle home-remedy alternatives** surfaced alongside post-scan reports. Verify live status at `GET /api/model/status`.
 
 ---
 
