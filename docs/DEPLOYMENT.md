@@ -48,14 +48,14 @@ docker compose exec backend python scripts/create_admin.py \
 ### Frontend on Vercel
 1. Connect repository with **Root Directory** set to `frontend`.
 2. Build Command: `npm run build` | Output Directory: `dist`.
-3. Add environment variable `VITE_API_URL=https://<your-backend-host>/api`.
-4. Ensure SPA rewrites route all non-file paths to `/index.html` (or add a `vercel.json` rewrite rule).
+3. Add environment variable `VITE_API_URL=https://<your-backend-host>/api` (must include `/api` with no trailing `/`), then **Redeploy** so Vite bakes it into the static build.
+4. SPA rewrites are pre-configured via `frontend/vercel.json`.
 
 ### Backend + PyTorch Inference on Render or Railway
-1. Deploy using `backend/Dockerfile` with **Docker Build Context** set to the **repository root** (`.`) so both `backend/` and `ml/` are packaged cleanly.
-2. Attach a managed **PostgreSQL** database and set `DATABASE_URL` (`postgresql+psycopg://...`).
-3. Set `ENVIRONMENT=production`, a strong `JWT_SECRET_KEY`, and `CORS_ORIGINS=https://<your-vercel-domain>`.
-4. Attach persistent disk storage or bake your verified `.pt` checkpoint into the image and point `MODEL_CHECKPOINT_PATH` to it.
+1. For **Railway**, root `railway.toml` configures `builder = "DOCKERFILE"`, `dockerfilePath = "backend/Dockerfile"`, and `healthcheckPath = "/api/health"` automatically (keep Root Directory empty / `.` so both `backend/` and `ml/` are packaged).
+2. Attach a managed **PostgreSQL** database and set `DATABASE_URL` (e.g. `${{Postgres.DATABASE_URL}}` on Railway — `backend/app/database/session.py` automatically normalizes `postgres://` and `postgresql://` URIs to `postgresql+psycopg://`).
+3. Set `ENVIRONMENT=production`, a strong `JWT_SECRET_KEY`, and `CORS_ORIGINS=https://<your-vercel-domain>` (comma-separated if supporting multiple Vercel domains; trailing slashes are stripped cleanly).
+4. `ml/checkpoints/dermascan_classifier.pt` is packaged inside `/app/ml/checkpoints/`; optionally mount a persistent disk/volume if swapping checkpoints independently of Git.
 5. Verify health after deploy: `GET https://<your-backend-host>/api/health` and `GET https://<your-backend-host>/api/model/status`.
 
 ---
