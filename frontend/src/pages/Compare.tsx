@@ -61,8 +61,18 @@ export default function Compare() {
       label: 'Price',
       render: (i) => (
         <span className="font-medium">
-          ${i.product.price.toFixed(2)} <span className="text-xs text-muted">/ {i.product.size}</span>
+          ${i.product.price.toFixed(2)}
+          {i.product.priceInr && <span className="ml-1 font-mono text-xs text-muted">(₹{i.product.priceInr})</span>}{' '}
+          <span className="text-xs text-muted">/ {i.product.size}</span>
         </span>
+      ),
+    },
+    {
+      label: 'Origin',
+      render: (i) => (
+        <Badge tone={i.product.origin === 'india' ? 'sage' : 'neutral'}>
+          {i.product.origin === 'india' ? 'India (₹)' : 'Global'}
+        </Badge>
       ),
     },
     {
